@@ -261,13 +261,17 @@ CoCo (Cortex Code) can interact with the Neo4j database. You can use the CoCo CL
 
 ### 7.1 Connect CoCo to Neo4j
 
-Tell CoCo to read the `startup.sh` file from the directory where the lab is installed. For example:
+Tell CoCo to read the `startup.sh` file from the directory where the lab is installed, and to connect to Neo4j using its HTTP API with `curl` (not `docker` commands). For example:
 
 ```
-Read the file startup.sh in <lab directory> to learn how to connect to the Neo4j database.
+Read the file startup.sh in <lab directory> to learn how to connect to the Neo4j database. Use the Neo4j HTTP API with curl to run Cypher commands, and do not use docker commands.
 ```
 
-Replace `<lab directory>` with the full path of the `neo4j-lab` folder on your machine. The script contains the Neo4j password (`NEO4J_PASSWORD`) and the ports (7474 for the browser and 7687 for connections), which CoCo needs to connect.
+Replace `<lab directory>` with the full path of the `neo4j-lab` folder on your machine. The script contains the Neo4j password (`NEO4J_PASSWORD`) and the ports, which CoCo needs to connect. CoCo sends each Cypher command with `curl` to the HTTP API endpoint, using the `neo4j` user and that password:
+
+```
+http://localhost:7474/db/neo4j/tx/commit
+```
 
 For the sections below, give CoCo the prompt in each section. Every prompt asks CoCo to display the Cypher command it used, so you can compare it with the query in the matching part of section 6.
 
