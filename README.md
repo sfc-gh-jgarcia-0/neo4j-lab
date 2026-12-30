@@ -256,3 +256,104 @@ Change Meg Ryan to any other actor in the dataset and see if you can find one fa
 [Open the video](videos/Clip3.mp4) if it does not play inline.
 
 ## 7. Ask CoCo
+
+CoCo (Cortex Code) can interact with the Neo4j database. You can use the CoCo CLI, CoCo Desktop or CoCo in VS Code.
+
+### 7.1 Connect CoCo to Neo4j
+
+Tell CoCo to read the `startup.sh` file from the directory where the lab is installed. For example:
+
+```
+Read the file startup.sh in <lab directory> to learn how to connect to the Neo4j database.
+```
+
+Replace `<lab directory>` with the full path of the `neo4j-lab` folder on your machine. The script contains the Neo4j password (`NEO4J_PASSWORD`) and the ports (7474 for the browser and 7687 for connections), which CoCo needs to connect.
+
+For the sections below, give CoCo the prompt in each section. Every prompt asks CoCo to display the Cypher command it used, so you can compare it with the query in the matching part of section 6.
+
+### 7.2 Find Tom Hanks in the graph
+
+Matches section 6.1.1.
+
+```
+In the Neo4j database, find the Person node whose name is "Tom Hanks" and show its properties. Display the Cypher command you used.
+```
+
+### 7.3 What movies was Tom an actor on?
+
+Matches section 6.2.
+
+```
+In the Neo4j database, list the movies that Tom Hanks acted in. Display the Cypher command you used.
+```
+
+### 7.4 Tom and all his co-stars in the movie "The Green Mile"
+
+Matches section 6.3.
+
+```
+In the Neo4j database, show Tom Hanks, the movie "The Green Mile" and all of Tom Hanks's co-stars in that movie (Tom -> The Green Mile <- other actors). Display the Cypher command you used.
+```
+
+### 7.5 Movies starred or directed by Tom Hanks
+
+Matches section 6.4.
+
+```
+In the Neo4j database, list the movies that Tom Hanks acted in or directed, and show the relationship type (ACTED_IN or DIRECTED) for each. Display the Cypher command you used.
+```
+
+### 7.6 Six Degrees of Kevin Bacon
+
+Matches section 6.5. Run the two prompts in order.
+
+```
+In the Neo4j database, show all the movies and people up to six hops away from Kevin Bacon, without duplicates. Display the Cypher command you used.
+```
+
+```
+In the Neo4j database, use the shortest path algorithm to find how Kevin Bacon is connected to Meg Ryan, and show the distance (the path length divided by 2). Display the Cypher command you used.
+```
+
+Change Meg Ryan to any other actor in the dataset and see if you can find one farther away than six hops.
+
+## 8. Clean-up
+
+Follow these steps to remove the demo from your machine.
+
+1. Stop the Neo4j container. The container was started with `--rm`, so stopping it also removes it:
+
+   ```bash
+   docker stop neo4j
+   ```
+
+2. Confirm the container is gone. `neo4j` must not be listed:
+
+   ```bash
+   docker container ps -a
+   ```
+
+3. Delete the database files and logs. `startup.sh` sets `NEO4J_LAB_HOME` only while it runs, so set it again to the value you used (default `$HOME/neo4j-lab`). This permanently deletes the Movies graph:
+
+   ```bash
+   export NEO4J_LAB_HOME="$HOME/neo4j-lab"
+   rm -rf "$NEO4J_LAB_HOME/data" "$NEO4J_LAB_HOME/logs"
+   ```
+
+4. Optional: remove the Neo4j Docker image to free disk space:
+
+   ```bash
+   docker rmi neo4j:latest
+   ```
+
+5. Optional: if you used Colima instead of Docker Desktop, stop it. If you used Docker Desktop, quit it from its menu:
+
+   ```bash
+   colima stop
+   ```
+
+6. Optional: unset the password variable from your terminal session:
+
+   ```bash
+   unset NEO4J_PASSWORD
+   ```
