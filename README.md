@@ -357,3 +357,32 @@ Follow these steps to remove the demo from your machine.
    ```bash
    unset NEO4J_PASSWORD
    ```
+
+## 9. Reset the Neo4j database
+
+To reset the database and start from scratch, delete the content of the `data` and `logs` directories in `NEO4J_LAB_HOME` (default `$HOME/neo4j-lab`). This permanently deletes the Movies graph.
+
+1. Stop the container if it is running:
+
+   ```bash
+   docker stop neo4j
+   ```
+
+2. Delete the content of the directories, either by running the `rm -r` command:
+
+   ```bash
+   export NEO4J_LAB_HOME="$HOME/neo4j-lab"
+   rm -r "$NEO4J_LAB_HOME/data/"* "$NEO4J_LAB_HOME/logs/"*
+   ```
+
+   This command assumes the default location. If you changed `NEO4J_LAB_HOME` in `startup.sh`, modify the `export` line (or the `rm` command) to use your location.
+
+   Or ask CoCo:
+
+   ```
+   Delete the content of the data and logs directories in <NEO4J_LAB_HOME>, without deleting the directories themselves.
+   ```
+
+   Replace `<NEO4J_LAB_HOME>` with the folder you used (default `$HOME/neo4j-lab`).
+
+3. Start Neo4j again with `./startup.sh` (section 2) and recreate the Movies graph (section 5.1).
